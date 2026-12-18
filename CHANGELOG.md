@@ -7,6 +7,24 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Unreleased]
 
+### Adicionado
+
+- Integrações: Acesso por API em Ajustes, com tokens para scripts e agentes de IA, só de leitura ou
+  com escrita, validade de 30 dias a 1 ano, renovação e revogação (#16, @vtnorton).
+- API: rotas `/api-tokens`, autenticação `apiTokenBearer` nas operações financeiras e erros
+  `api_token_read_only` e `api_token_operation_not_allowed`. Migration `0048_api_tokens`
+  (#16, @vtnorton).
+
+### Notas de atualização
+
+- Banco: a migration `0048_api_tokens` cria a tabela `api_tokens` e o enum `api_token_permission`, sem
+  alterar registros existentes. Faça backup do PostgreSQL antes de atualizar e acompanhe
+  `docker compose logs migrator`; desfazer a migration exige restaurar o backup anterior.
+- API: adicionadas as rotas `/api-tokens`. As sessões e os tokens do Companion funcionam como antes, e
+  nenhuma rota existente muda de contrato.
+- Ambiente: nenhuma variável nova. Os tokens de API usam `DEVICE_TOKEN_SECRET`; trocar esse segredo
+  também os invalida.
+
 ## [0.24.0] - 2026-12-16
 
 Chega a base para o aplicativo Android, com pareamento por QR Code, API versionada e sessões
